@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>收支记录列表</title>
+</head>
+<body>
+{% extends 'ledger_app/base.html' %}
+{% block content %}
+<h2>收支记录列表</h2>
+    <table>
+        <tr>
+            <th>日期</th><th>类型</th><th>分类</th><th>金额</th><th>备注</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.date }}</td><td>{{ r.get_type_display }}</td><td>{{ r.category }}</td><td>{{ r.amount }}</td><td>{{ r.note }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
+</body>
+</html>

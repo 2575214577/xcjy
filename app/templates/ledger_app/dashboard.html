@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>主页</title>
+</head>
+<body>
+<h2>欢迎{{ request.user.username }}</h2>
+<a href="{%  url 'login' %}">登出</a>
+</body>
+</html>

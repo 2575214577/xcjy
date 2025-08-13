@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>收支记账系统</title>
+    <link rel="stylesheet" href="{% static 'ledger_app/style.css' %}">
+    <style>
+        /* 确保页面在视频之上 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            {#overflow: hidden;#}
+        }
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 全屏 */
+            z-index: -1; /* 确保视频在最底层 */
+        }
+        /* 内容区设为半透明 */
+        main {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            max-width: 900px;
+            margin: 40px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+<video class="video-bg" autoplay loop muted>
+    <source src="{% static 'ledger_app/videos/作者Marco17.mp4' %}" type="video/mp4">
+</video>
+<header>
+    <h1>收支记账系统</h1>
+    <nav>
+        <a href="{% url 'index' %}">首页</a>
+        <a href="{% url 'add_record' %}">添加记录</a>
+        <a href="{% url 'record_list' %}">记录列表</a>
+        <a href="{% url 'manage_category' %}">分类管理</a>
+        <a href="{% url 'chart' %}">图表</a>
+        <a href="{% url 'export_csv' %}">导出CSV</a>
+        {% if user.is_authenticated %}
+            <span style="margin-left: 20px;">欢迎，{{ user.username }}！</span>
+            <a href="{% url 'logout' %}">退出</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %} {% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>管理分类</title>
+</head>
+<body>
+{% extends 'ledger_app/base.html' %}
+{% block content %}
+<h2>管理分类</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">添加</button>
+</form>
+<h3>已添加分类</h3>
+<ul id="category-list">
+    {% for c in categories %}
+    <li id="cat-{{ c.id }}">
+        {{ c.name }}
+        <button class="delete-btn" data-id="{{ c.id }}">删除</button>
+    </li>
+    {% empty %}
+    <li>暂无分类</li>
+    {% endfor %}
+</ul>
+    {% load static %}
+<script src="{% static "jquery-3.6.0.min.js" %}"></script>
+<script>
+  $(function () {
+    $('.delete-btn').click(function () {
+      if (!confirm('确定删除该分类吗？')) return;
+
+      const catId = $(this).data('id');
+      $.ajax({
+        url: '{% url "delete_category_ajax" %}',
+        method: 'POST',
+        data: {
+          id: catId,
+          csrfmiddlewaretoken: '{{ csrf_token }}'
+        },
+        success: function (res) {
+          if (res.success) {
+            $('#cat-' + catId).remove();
+          } else {
+            alert('删除失败');
+          }
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
+</body>
+</html>

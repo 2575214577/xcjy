@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>添加收支记录</title>
+</head>
+<body>
+{#继承公共布局#}
+{% extends "ledger_app/base.html" %}
+
+{# 覆盖 base.html 中定义的 content 块 #}
+{% block content %}
+  <h2>添加收支记录</h2>
+  {# 使用 POST 提交表单数据 #}
+  <form method="post">
+      {# CSRF 令牌：防止跨站请求伪造 #}
+      {% csrf_token %}
+      {#将后端传来的 RecordForm 实例按 <p> 标签自动渲染#}
+      {#- 其中字段包括：金额(amount)、类型(type)、分类(category)、日期(date)、备注(note)#}
+      {#- 你也可以换成 form.as_table 或 form.as_ul#}
+      {{ form.as_p }}
+      {# 提交按钮 #}
+      <button type="submit">保存</button>
+  </form>
+{% endblock %}
+</body>
+</html>

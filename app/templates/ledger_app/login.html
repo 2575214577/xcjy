@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>登录</title>
+</head>
+<body>
+{% extends 'ledger_app/base.html' %}
+{% block content %}
+<h2>登录</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">登录</button>
+    <a href="{% url 'register' %}" class="btn-link">注册</a>
+</form>
+{% endblock %}
+<a href="{% url 'register' %}">没有账号？去注册</a>
+</body>
+</html>

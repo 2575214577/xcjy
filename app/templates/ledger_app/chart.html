@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>收支分类图表</title>
+</head>
+<body>
+{% extends 'ledger_app/base.html' %}
+{% block content %}
+<h2>支出 / 收入 分类图表</h2>
+
+{% include 'ledger_app/pyecharts_js.html' %}
+
+{% if expense_chart %}
+<h3>支出分类图</h3>
+<div>{{ expense_chart|safe }}</div>
+{% else %}
+<p>暂无支出记录</p>
+{% endif %}
+
+{% if income_chart %}
+<h3>收入分类图</h3>
+<div>{{ income_chart|safe }}</div>
+{% else %}
+<p>暂无收入记录</p>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>
